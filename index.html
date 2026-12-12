@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Таңдау</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1e1c26;--dim:#666574;--line:#e4e3ea;--violet:#643ce4;--soft:#f4f0ff}
+body{margin:0;background:#f8f8fb;color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.13;letter-spacing:-.035em}
+h1{font-size:clamp(36px,4vw,56px);font-weight:800;letter-spacing:-.05em}
+h2{font-size:30px}
+h3{font-size:23px}
+button,a,input{font:inherit;color:inherit;border:0;border-radius:14px}
+button,a,.row,.center{display:flex;align-items:center;gap:9px}
+button,a{justify-content:center;min-width:48px;min-height:48px;background:none;font-weight:620;cursor:pointer;text-decoration:none;padding:8px 15px;line-height:1.25}
+button:active,a:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #8466ff;outline-offset:3px}
+:focus:not(:focus-visible),h2:focus{outline:none}
+svg{width:21px;height:21px;flex:none;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(1112px,92%);margin:auto}
+.row{justify-content:space-between}
+.center{justify-content:center}
+header{background:white;border-bottom:1px solid var(--line)}
+header .wrap{height:84px;gap:18px}
+.logo{font-size:29px;font-weight:820;letter-spacing:-1.4px;padding:0}
+.logo svg{width:39px;height:39px;color:var(--violet);stroke-width:4.2;stroke-linecap:butt;transform:rotate(10deg)}
+.city{margin-right:auto;border-left:1px solid var(--line);padding-left:18px;color:#575465;gap:5px;font-weight:550}
+.city svg{width:18px}
+.lang{display:flex;background:#f1f0f6;border-radius:15px;padding:3px}
+.lang button{font-size:14px;padding:0 12px;color:var(--dim);border-radius:12px}
+.lang [aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 4px #18113721}
+.outline{background:white;border:1px solid #dad9e3}
+.hero,.panel{border-radius:26px;margin-top:24px}
+.hero{isolation:isolate;position:relative;overflow:hidden;background:#e8e2ff;padding:34px 4%}
+.hero h1{max-width:66%}
+.hero p{max-width:60%;font-size:19px;line-height:1.48;color:#46405a;margin-top:13px;text-wrap:balance}
+.tag{display:inline-flex;gap:7px;align-items:center;padding:6px 12px;background:#ffffffb8;font-size:14px;font-weight:650;border-radius:30px;margin-bottom:15px}
+.tag svg{width:19px}
+.hero:before{content:"";position:absolute;inset:0 0 0 52%;z-index:-2;background:linear-gradient(90deg,#e8e2ff,transparent 75%),linear-gradient(#d7cdfb 1px,transparent 1px),linear-gradient(90deg,#d7cdfb 1px,transparent 1px);background-size:auto,32px 32px,32px 32px}
+.art{position:absolute;width:360px;height:220px;right:3%;top:50%;margin-top:-110px;z-index:-1;color:#191722}
+.art i,.art b,.art em{position:absolute;display:block}
+.orbit{inset:43px 3px 36px;border:2px solid;border-radius:50%;transform:rotate(-19deg)}
+.window,.face{border:3px solid;box-shadow:4px 5px;background:#fff}
+.window{width:176px;height:132px;top:41px;left:65px;border-radius:16px;transform:rotate(-10deg);overflow:hidden}
+.window:before{content:"";display:block;height:25px;background:#a88cfb;border-bottom:3px solid}
+.window:after{content:"";position:absolute;top:9px;left:11px;width:7px;height:7px;background:currentColor;border-radius:50%;box-shadow:13px 0,26px 0}
+.window svg{width:84px;height:77px;margin:10px 33px;stroke-width:2.3}
+.face{width:107px;height:107px;top:87px;left:196px;border-radius:50%;background:#ffdc50;transform:rotate(13deg);box-shadow:3px 3px}
+.face b{background:currentColor;width:10px;height:23px;border-radius:50%;top:24px;left:30px;box-shadow:30px 0}
+.face em{width:60px;height:29px;bottom:19px;left:21px;border:4px solid;border-top:0;border-radius:0 0 42px 42px}
+.star{font:55px/1 system-ui;top:3px;right:64px}
+.star.s{top:126px;left:14px;font-size:36px}
+.star.t{top:177px;left:149px;font-size:28px;color:var(--violet)}
+.orbit:after{content:"";position:absolute;right:22px;top:12px;width:14px;height:14px;border:2px solid;background:#ff8b69;border-radius:50%}
+.panel,dialog{border:1px solid var(--line);background:white;padding:32px 36px;box-shadow:0 3px 8px #22115004}
+.muted,small,footer{color:var(--dim);font-size:14px}
+.accent{color:var(--violet);font-weight:680}
+.step{gap:16px;font-weight:550}
+.progress{display:flex;gap:5px}
+.progress i{width:35px;height:6px;background:#e9e6f1;border-radius:9px}
+.progress .done,.primary{background:var(--violet);color:white}
+.panel h2{margin:18px 0 24px}
+.choices,.cards,.slots{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.choices.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.choice{position:relative;flex-direction:column;border:1.5px solid #dbdae4;padding:23px 10px 20px;gap:15px;border-radius:18px;font-size:17px}
+.choice:after{content:"";position:absolute;right:13px;top:13px;width:16px;height:16px;border:1.6px solid #cfced8;border-radius:50%}
+.choice[aria-pressed=true],.slots [aria-pressed=true]{border-color:var(--violet);background:var(--soft);box-shadow:0 0 0 1px var(--violet)}
+.choice[aria-pressed=true]:after{border-color:var(--violet);background:var(--violet);box-shadow:inset 0 0 0 3px white}
+.icon{display:grid;place-items:center;width:60px;height:60px;border-radius:19px;flex:none;background:#eae2ff;color:#5d39cb}
+.icon svg{width:32px;height:32px;stroke-width:1.9}
+.c1{background:#ffe5d6;color:#c85624}
+.c2{background:#dbedff;color:#216ccd}
+.c3{background:#fff1be;color:#a76a06}
+.c4{background:#d5f4de;color:#197c4e}
+.actions{margin-top:28px}
+.primary{min-height:54px;font-size:17px;padding:12px 27px;gap:16px}
+.actions .primary{min-width:180px}
+.plain{padding:0 4px}
+.error{color:#a62738;font-size:15px}
+@media(hover:hover){
+.choice:hover,.outline:hover{border-color:var(--violet);background:#faf8ff}
+.primary:hover{background:#5026c9}
+.plain:hover,.logo:hover{color:var(--violet)}
+}
+footer{padding:14px 3px 25px}
+footer button{font-weight:500}
+footer svg,.muted svg{width:18px}
+.cards{margin:20px 0}
+.card{display:flex;flex-direction:column;align-items:flex-start;gap:14px;border:1px solid var(--line);border-radius:18px;padding:19px}
+.card .row,.card button,dialog .primary,dialog a{width:100%}
+.card .icon{height:46px;width:46px;border-radius:14px}
+.card .icon svg{width:26px}
+.match{color:#17623f;background:#dcf7e8;padding:5px 10px;border-radius:18px;font-weight:700}
+.card p{font-size:15px}
+.card h3{overflow-wrap:anywhere}
+.ask{font-size:14px;border-left:3px solid #b29af9;padding-left:10px;margin:13px 0 3px}
+.ask strong{display:block;margin-bottom:3px}
+.reason,.note{background:var(--soft);padding:13px;border-radius:13px;font-size:14px;color:#514278}
+.reason{margin-top:auto;width:100%}
+details{color:var(--dim);font-size:15px}
+summary{cursor:pointer;padding:14px 0;color:var(--violet);font-weight:550}
+dialog{width:min(510px,95%);max-height:94vh;border-radius:23px;color:inherit;padding:22px 26px;overflow-wrap:anywhere}
+dialog::backdrop{background:#211b3d70}
+body.lock{overflow:hidden}
+dialog h2{font-size:24px}
+dialog .row button{font-size:26px;margin-right:-10px}
+dialog p,dialog .note,dialog a,form,dialog .primary{margin-top:14px}
+input,label,pre{display:block;width:100%}
+label,.label{font-size:15px;font-weight:600;margin-top:16px}
+input,pre{font:400 16px/1.4 system-ui;padding:12px;border:1px solid #cdccd8;margin:6px 0}
+pre{white-space:pre-wrap;font-size:14px;border-radius:12px;background:#f8f8fb}
+.slots{gap:8px;margin:8px 0}
+.slots button{padding:9px 3px;display:block}
+.slots small{display:block}
+.wa{background:#137954;color:white}
+.tg{background:#186ca7;color:white}
+.entry{border-top:1px solid var(--line);padding:13px 0;margin-top:10px}
+.bar{height:9px;background:var(--soft);border-radius:9px;margin:8px 0 18px;overflow:hidden}
+.bar div{background:var(--violet);height:100%}
+@media(max-width:980px){
+.art{transform:scale(.74);right:calc(18% - 180px)}
+.hero h1{max-width:64%}
+.hero p{font-size:17px}
+.panel{padding:26px 22px}
+.choices{gap:9px}
+.choice{font-size:16px}
+.choices.five .choice:after{right:7px;top:7px}
+.cards{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+header .wrap{height:72px;gap:10px}
+.logo{font-size:24px;margin-right:auto;gap:6px}
+.logo svg{width:32px;height:32px}
+.city,.history span{display:none}
+.lang{padding:2px}
+.lang button{padding:0}
+.history{padding:0}
+.hero,.panel{margin-top:15px;border-radius:21px;padding:20px}
+.hero h1{max-width:62%;font-size:clamp(27px,6vw,36px)}
+.hero p{max-width:100%;font-size:16px;text-wrap:pretty;margin-top:12px}
+.tag{font-size:13px;padding:4px 9px;margin-bottom:9px}
+.art{top:70px;right:calc(20% - 180px);transform:scale(.52);transform-origin:center}
+.panel h2{font-size:25px;margin:15px 0 19px}
+.choices,.choices.five{grid-template-columns:1fr}
+.choice{flex-direction:row;justify-content:flex-start;gap:14px;padding:9px 38px 9px 12px;border-radius:14px;text-align:left}
+.choices .choice:after,.choices.five .choice:after{right:16px;top:calc(50% - 9px)}
+.icon{width:40px;height:40px;border-radius:12px}
+.icon svg{width:25px;height:25px}
+.progress i{width:19px}
+.step{gap:8px;font-size:13px}
+.accent{font-size:14px;gap:5px}
+.actions{margin-top:17px}
+.actions .primary{min-width:0;padding:12px 17px;gap:9px}
+.actions .muted{font-size:13px}
+footer{flex-wrap:wrap;padding:7px 0 20px}
+footer,footer button{font-size:13px}
+dialog{padding:15px 17px}
+}
+@media(max-width:540px){
+.art{transform:scale(.41);right:calc(19% - 180px);top:68px}
+.hero,.panel{padding:17px 15px}
+.hero h1{max-width:66%}
+.hero p{font-size:15px}
+:lang(kk) .tag{font-size:11px;gap:4px;padding:4px 6px}
+.progress i{width:14px;height:5px}
+.panel h2{font-size:23px}
+.actions .muted{max-width:125px}
+.actions .primary{font-size:16px}
+.results{flex-wrap:wrap}
+.step{gap:5px}
+.progress{gap:3px}
+:lang(kk) .accent{font-size:13px}
+}
+@media(max-width:380px){
+.progress{display:none}
+.art{transform:scale(.33);right:calc(17% - 180px)}
+.hero h1{font-size:24px}
+:lang(kk) .tag svg{display:none}
+.panel{padding:16px 12px}
+.logo{font-size:21px}
+header .wrap{gap:5px}
+}
+</style>
+</head>
+<body>
+<header><div id="head" class="wrap row"></div></header>
+<main class="wrap" id="main"></main>
+<footer class="wrap row" id="foot"></footer>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<script>
+// Пары текстов — [RU, KZ]. Первые interest и goal — основные, остальные смежные.
+// ask — необязательная подсказка для разговора со специалистом.
+// slots — [день недели от 1 (пн) до 7 (вс), время в Уральске], повтор каждую неделю.
+// Замените wa на международный номер без + и tg на логин без @ и префикса demo_.
+// Для незаполненных каналов открывается выбор получателя. id оставляйте постоянным.
+const OPPORTUNITIES = [
+  {
+    id: 'it', name: 'Алия', role: ['Веб-разработчица', 'Веб-әзірлеуші'],
+    where: ['IT-студия «Жайық»', '«Жайық» IT-студиясы'],
+    task: ['Разберёте сайт местной пекарни. Алия покажет, как правит код и сколько получает новичок.',
+           'Оралдағы наубайхананың сайтын бірге талдайсыңдар. Алия кодты қалай түзететінін көрсетіп, жаңадан бастаған маманның табысын айтады.'],
+    ask: ['Можно ли найти первый проект в Уральске ещё во время учёбы?',
+          'Студент кезімде Оралдан алғашқы жобамды таба аламын ба?'],
+    interest: ['tech','hands'], goal: ['salary','mentor'],
+    online: true, minutes: 20, area: 'center',
+    slots: [[2,'17:30'],[4,'18:00'],[6,'11:00']],
+    wa: '7XXXXXXXX01', tg: 'demo_it'
+  },
+  {
+    id: 'oil', name: 'Данияр', role: ['Инженер-нефтяник','Мұнай инженері'],
+    where: ['Инженерное бюро, мкр. Северо-Восток','Инженерлік бюро, Солтүстік-Шығыс шағынауданы'],
+    task: ['На учебном макете проследишь путь нефти. Данияр расскажет про вахту и надбавки.',
+           'Оқу макетінен мұнайдың қай жолмен өтетінін көресің. Данияр вахта мен қосымша ақы туралы айтып береді.'],
+    ask: ['Какие задачи инженеры решают в Уральске, а для каких нужно выезжать на вахту?',
+          'Инженер қай жұмысты Оралда істей алады, қайсысына вахтаға шығу керек?'],
+    interest: ['hands','tech','nature'], goal: ['practice','salary'],
+    online: false, minutes: 60, area: 'ne',
+    slots: [[3,'16:00'],[6,'10:30']],
+    wa: '7XXXXXXXX02', tg: 'demo_oil'
+  },
+  {
+    id: 'cafe', name: 'Мәдина', role: ['Владелица кофейни','Кофехана иесі'],
+    where: ['Кофейня на проспекте Достық','Достық даңғылындағы кофехана'],
+    task: ['Посчитаешь себестоимость капучино и узнаешь, какая часть выручки идёт на зарплаты.',
+           'Капучиноның өзіндік құнын есептеп, түсімнің қанша бөлігі жалақыға кететінін білесің.'],
+    ask: ['Как вы выбирали место для кофейни в Уральске?',
+          'Оралда кофехана ашатын орынды қалай таңдадыңыз?'],
+    interest: ['business','people'], goal: ['salary','practice'],
+    online: false, minutes: 60, area: 'center',
+    slots: [[2,'15:00'],[5,'16:30'],[7,'11:30']],
+    wa: '7XXXXXXXX03', tg: 'demo_cafe'
+  },
+  {
+    id: 'green', name: 'Айбек', role: ['Агроном','Агроном'],
+    where: ['Теплица в Зачаганске','Зашағандағы жылыжай'],
+    task: ['Проверишь влажность почвы и подберёшь режим полива. Айбек подскажет, где учиться агрономии.',
+           'Топырақтың ылғалын өлшеп, суару кестесін жасайсың. Айбек агроном мамандығын қайда оқуға болатынын айтады.'],
+    ask: ['Что выгоднее выращивать в теплице под Уральском и почему?',
+          'Орал маңындағы жылыжайда не өсірген тиімді? Неліктен?'],
+    interest: ['nature','hands'], goal: ['practice','mentor'],
+    online: false, minutes: 60, area: 'west',
+    slots: [[6,'09:30'],[7,'14:00']],
+    wa: '7XXXXXXXX04', tg: 'demo_green'
+  },
+  {
+    id: 'med', name: 'Жанар', role: ['Семейный врач','Отбасылық дәрігер'],
+    where: ['Городская поликлиника','Қалалық емхана'],
+    task: ['Обсудите обычный день врача, путь от школы до первой смены и зарплату на старте.',
+           'Дәрігердің бір күні қалай өтетінін, мектептен кейін қайда оқуға түсіп, алғашқы жұмыста қанша табуға болатынын талқылайсыңдар.'],
+    ask: ['Как молодому врачу найти наставника в Уральске после учёбы?',
+          'Жас дәрігер оқуды бітірген соң Оралда тәлімгерді қалай таба алады?'],
+    interest: ['people','nature'], goal: ['mentor','salary'],
+    online: true, minutes: 20, area: 'center',
+    slots: [[1,'18:30'],[4,'17:00']],
+    wa: '7XXXXXXXX05', tg: 'demo_med'
+  },
+  {
+    id: 'video', name: 'Руслан', role: ['Видеограф','Видеограф'],
+    where: ['Студия у площади Абая','Абай алаңы маңындағы студия'],
+    task: ['Снимешь короткое интервью на телефон. Руслан разберёт кадр и подскажет, как собрать портфолио.',
+           'Телефонға шағын сұхбат түсіресің. Руслан кадрды талдап, портфолионы қалай жинауға болатынын түсіндіреді.'],
+    ask: ['Где в Уральске искать первые заказы, если портфолио ещё нет?',
+          'Портфолиом әлі жоқ болса, Оралда алғашқы тапсырысты қайдан іздеймін?'],
+    interest: ['hands','tech','business'], goal: ['mentor','practice'],
+    online: true, minutes: 20, area: 'center',
+    slots: [[3,'17:00'],[6,'15:00'],[7,'12:00']],
+    wa: '7XXXXXXXX06', tg: 'demo_video'
+  }
+];
+
+const QUESTIONS = [
+  {title:['Что тебе ближе?', 'Саған не жақын?'], options:[
+    ['tech','Технологии','Технология'],
+    ['hands','Работа руками','Қолмен жұмыс'],
+    ['people','Люди','Адамдармен жұмыс'],
+    ['business','Бизнес','Кәсіпкерлік'],
+    ['nature','Природа','Табиғат']
+  ]},
+  {title:['Сколько у тебя времени?', 'Қанша уақытың бар?'], options:[
+    ['short','20 минут онлайн','Онлайн 20 минут'],
+    ['visit','2 часа на месте','Барып келуге 2 сағат'],
+    ['half','Полдня','Жарты күн']
+  ]},
+  {title:['Что сейчас важнее?', 'Қазір сен үшін не маңызды?'], options:[
+    ['salary','Узнать реальные зарплаты','Нақты жалақыны білу'],
+    ['practice','Попробовать на деле','Өзім істеп көру'],
+    ['mentor','Найти наставника','Тәлімгер табу']
+  ]},
+  {title:['Где удобнее встретиться?', 'Қайда кездескен ыңғайлы?'], options:[
+    ['center','В центре','Қала орталығында'],
+    ['any','В любом районе','Кез келген ауданда'],
+    ['online','Только онлайн','Тек онлайн']
+  ]}
+];
+
+const paths = {
+  logo:'M12 0v24M0 12h24M3.5 3.5l17 17m0-17l-17 17',
+  pin:'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+  history:'M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v5l3 2',
+  cap:'m1 9 11-5 11 5-11 5L1 9Zm5 3v5q6 4 12 0v-5m4-2v6',
+  magic:'M10 4Q9 12 2 13q7 1 8 9 1-8 8-9-7-1-8-9Zm8-3v7m-3-3.5h6M20 16v5m-2.5-2.5h5',
+  tech:'m6 7-5 5 5 5m12-10 5 5-5 5M14 4l-4 16',
+  hands:'M21 6.5a6 6 0 0 1-7.5 7.4L6 21.4a2.4 2.4 0 0 1-3.4-3.4l7.5-7.5A6 6 0 0 1 17.5 3L14 6.5l.6 2.9 2.9.6L21 6.5Z',
+  people:'M13 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM2 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1M16 4a4 4 0 0 1 0 8m2 2q4 1 4 6',
+  business:'M4 7h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V9q0-2 2-2ZM8 7V5q0-2 2-2h4q2 0 2 2v2M2 12q10 4 20 0m-10 1v3',
+  nature:'M12 22v-7Q0 16 2 6q10 0 10 9 0-13 10-13 1 10-10 10',
+  short:'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0ZM12 6v6l4 2',
+  half:'M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',
+  salary:'M3 9h18M3 5h18m-9 4v12',
+  any:'m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17',
+  online:'M3 4h18v13H3zM1 20h22',
+  next:'M3 12h18m-7-7 7 7-7 7',
+  back:'M21 12H3m7-7-7 7 7 7',
+  stats:'M4 20v-5m7 5V4m7 16V9'
+};
+function icon(key) {
+  const alias = {visit:'pin', practice:'hands', mentor:'people', center:'pin'};
+  return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[alias[key] || key]+'"/></svg>';
+}
+
+const $ = id => document.getElementById(id);
+const main = $('main'), modal = $('modal');
+const escapeHTML = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+  .replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const prefix = 'tandau.v1.';
+let memoryOnly = false;
+const cache = {};
+function read(key, fallback) {
+  try {
+    const value = memoryOnly ? cache[key] : localStorage.getItem(prefix+key);
+    return value ? JSON.parse(value) : fallback;
+  } catch { return fallback; }
+}
+function save(key, data) {
+  cache[key] = JSON.stringify(data);
+  try { localStorage.setItem(prefix+key,cache[key]); }
+  catch { memoryOnly = true; }
+}
+
+let kz = read('kz',false) === true;
+const tr = (ru,kk) => kz ? kk : ru;
+const local = pair => pair[Number(kz)];
+const statsLabel = () => tr('Статистика для жюри','Қазыларға арналған статистика');
+const historyLabel = () => tr('Мои заявки','Өтінімдерім');
+const city = () => tr('Уральск','Орал');
+const title = o => local(o.role)+' · '+o.name;
+const duration = o => o.minutes+' мин';
+const format = o => (o.online ? 'Онлайн' :
+  local({center:['Центр','Қала орталығы'],ne:['Северо-Восток','Солтүстік-Шығыс'],west:['Зачаганск','Зашаған']}[o.area]))+' · '+duration(o);
+
+// Один визит — одна загрузка страницы. Повторы шагов в том же визите не раздувают воронку.
+const reached = new Set();
+function count(key) {
+  if (reached.has(key)) return;
+  reached.add(key);
+  const stats = read('stats',{});
+  stats[key] = (stats[key] || 0) + 1;
+  save('stats',stats);
+}
+
+let step = 0, answers = [], current = null, slot = 0;
+function rank(o) {
+  const [interest,time,goal,place] = answers;
+  const affinity = (list,value) => list[0]===value ? 1 : list.includes(value) ? .55 : 0;
+  const subject = affinity(o.interest,interest), aim = affinity(o.goal,goal);
+  const fits = o.minutes <= {short:20,visit:120,half:240}[time];
+  const timing = !fits ? 0 : (time==='visit' && o.online ? .5 : 1);
+  const locality = place==='online' ? Number(o.online) :
+    place==='any' ? 1 : o.online ? .5 : Number(o.area==='center');
+  const weighted = 14*subject + 8*timing + 7*aim + 4*locality;
+  const strict = time==='short' || place==='online';
+  const matchScore = 65 + Math.round(strict && !o.online ? weighted*.25 : weighted);
+  function reason(lang) {
+    const t = (ru,kk) => lang ? kk : ru;
+    const lines = [];
+    if (subject) lines.push(localReason(interest));
+    if (aim) lines.push(localReason(goal));
+    if (!subject && !aim && fits) {
+      lines.push(t('Это другое направление, зато подходит по времени.','Бұл басқа бағыт, бірақ уақыты саған ыңғайлы.'));
+    }
+    if (!fits || (place==='online' && !o.online)) {
+      lines.push(t('Учти, нужна очная встреча на ','Ескер, кездесуге өзің баруың керек. Ұзақтығы ')+duration(o)+'.');
+    } else if (o.online) {
+      lines.push(time==='visit' && place!=='online'
+        ? t('Это онлайн-встреча, идти никуда не нужно.','Кездесу онлайн өтеді, ешқайда барудың қажеті жоқ.')
+        : t('Можно подключиться из дома на ','Үйден қосыла аласың. Ұзақтығы ')+duration(o)+'.');
+    } else if (place==='center' && !locality) {
+      lines.push(t('Встреча за пределами центра, заложи время на дорогу.','Кездесу орталықтан тыс жерде өтеді. Жолға уақыт қалдыр.'));
+    } else {
+      if (place==='center') lines.push(t('Встреча в центре.','Кездесу қала орталығында өтеді.'));
+      lines.push(time==='half'
+        ? t('За полдня успеешь и на встречу, и обратно.','Жарты күнде барып келуге үлгересің.')
+        : t('Из двух часов один останется на дорогу.','Екі сағаттың біреуі жолға қалады.'));
+    }
+    return lines.join(' ');
+    function localReason(key) {
+      return {
+        tech:t('Увидишь, какие технологии используют в работе.','Жұмыста қандай технология қолданатынын көресің.'),
+        hands:t('Сможешь разобрать задачу на конкретном примере.','Нақты тапсырманы мысалға алып талдайсың.'),
+        people:t('Здесь важно понимать людей.','Бұл жұмыста адамдарды түсіну маңызды.'),
+        business:t('Узнаешь, как устроен небольшой бизнес.','Шағын бизнестің қалай жұмыс істейтінін білесің.'),
+        nature:t('Узнаешь, как естественные науки помогают в работе.','Жаратылыстану білімінің жұмыста қалай көмектесетінін білесің.'),
+        salary:t('Сможешь расспросить о доходах.','Табыс туралы сұрай аласың.'),
+        practice:t('Самостоятельно выполнишь задание.','Тапсырманы өзің орындап көресің.'),
+        mentor:t('Можно попросить совета о первых шагах.','Алғашқы қадамдар туралы кеңес сұрай аласың.')
+      }[key];
+    }
+  }
+  return {...o,matchScore,reason_ru:reason(false),reason_kz:reason(true)};
+}
+
+function header() {
+  document.documentElement.lang = kz ? 'kk' : 'ru';
+  document.title = 'Таңдау · '+city();
+  $('head').innerHTML = `
+    <button class="logo" data-go="home" aria-label="${tr('Таңдау, в начало','Таңдау, басына оралу')}">${icon('logo')}Таңдау</button>
+    <span class="city center">${icon('pin')}${city()}</span>
+    <div class="lang">
+      <button data-go="kz" lang="kk" aria-label="Қазақша" aria-pressed="${kz}">KZ</button>
+      <button data-go="ru" lang="ru" aria-label="Русский" aria-pressed="${!kz}">RU</button>
+    </div>
+    <button class="history outline" data-go="history" aria-label="${historyLabel()}">
+      ${icon('history')}<span>${historyLabel()}</span>
+    </button>`;
+  $('foot').innerHTML = `<span>Таңдау · ${city()}</span>
+    <button class="plain" data-go="admin">${icon('stats')}${statsLabel()}</button>`;
+  if (memoryOnly) $('foot').insertAdjacentHTML('beforeend',
+    '<span>'+tr('Браузер запретил сохранение. История доступна до перезагрузки.','Браузер деректерді сақтамайды. Бетті жаңартсаң, тарих өшеді.')+'</span>');
+}
+function hero() {
+  return `<section class="hero">
+    <span class="tag">${icon('cap')}${tr('Для 9–11 классов','9–11 сыныптарға')}</span>
+    <h1>${tr('Примерь профессию','Мамандықты сынап көр')}</h1>
+    <p>${tr('Проведи час со специалистом из Уральска на месте или пообщайся 20 минут онлайн.',
+      'Оралдағы маманның жұмысын бір сағат бақылап көр немесе онымен 20 минут онлайн сөйлес.')}</p>
+    <div class="art" aria-hidden="true">
+      <i class="orbit"></i><i class="window">${icon('tech')}</i>
+      <i class="face"><b></b><em></em></i><i class="star">✦</i>
+      <i class="star s">✦</i><i class="star t">✦</i>
+    </div>
+  </section>`;
+}
+function badge(key) {
+  const index = QUESTIONS[0].options.findIndex(opt=>opt[0]===key);
+  const color = index>=0 ? index : step===4 ? 0 : QUESTIONS[step].options.findIndex(opt=>opt[0]===key);
+  return `<span class="icon c${color}">${icon(key)}</span>`;
+}
+function render(move = false) {
+  header();
+  if (step===4) {
+    results();
+  } else {
+    const question = QUESTIONS[step];
+    main.innerHTML = hero()+`
+    <section class="panel">
+      <div class="row">
+        <span class="accent center">${icon('magic')}${tr('Умный подбор','Ақылды іріктеу')}</span>
+        <div class="step center muted">
+          ${tr('Шаг '+(step+1)+' из 4', (step+1)+'-қадам / 4')}
+          <span class="progress">${QUESTIONS.map((_,i)=>'<i class="'+(i<=step?'done':'')+'"></i>').join('')}</span>
+        </div>
+      </div>
+      <h2 tabindex="-1" id="question">${local(question.title)}</h2>
+      <div class="choices ${step===0?'five':''}" role="group" aria-labelledby="question">
+        ${question.options.map(([key,ru,kk])=>`
+          <button class="choice" data-value="${key}" aria-pressed="${answers[step]===key}">
+            ${badge(key)}${tr(ru,kk)}
+          </button>`).join('')}
+      </div>
+      <div class="actions row">
+        ${step ? `<button class="plain" data-go="back">${icon('back')}${tr('Назад','Артқа')}</button>` :
+           `<span class="muted center">${icon('short')}${tr('Займёт около минуты','Шамамен 1 минут')}</span>`}
+        <button class="primary" data-go="next">${step===3 ? tr('Показать топ-3','Үздік үштік') : tr('Дальше','Келесі')}${icon('next')}</button>
+      </div>
+      <p role="alert" class="error" id="error"></p>
+    </section>`;
+  }
+  if (move) {
+    const target = main.querySelector('h1');
+    if (step===4 || !step) window.scrollTo(0,0);
+    else main.querySelector('.panel').scrollIntoView({block:'nearest'});
+    (step===4 ? target : $('question')).focus({preventScroll:true});
+  }
+}
+function results() {
+  const top = OPPORTUNITIES.map(rank).sort((a,b)=>b.matchScore-a.matchScore).slice(0,3);
+  main.innerHTML = `<section class="panel">
+    <div class="row results">
+      <h1 tabindex="-1">${tr('Твоя тройка','Саған сай үш кездесу')}</h1>
+      <button class="outline" data-go="back">${icon('back')}${tr('Изменить ответы','Жауаптарды өзгерту')}</button>
+    </div>
+    <details><summary>${tr('Как мы считаем совпадение?','Сәйкестік қалай есептеледі?')}</summary>
+      ${tr('К базовым 65% прибавляем до 14 баллов за интерес, 8 за время, 7 за цель и 4 за место. За смежный интерес или цель даём 55% баллов. Если есть только 20 минут или нужен онлайн, очные встречи получают четверть добавочных баллов. Максимум — 98%. Это ориентир для выбора встречи.',
+      'Бастапқы 65%-ға қызығушылығың үшін 14, уақытың үшін 8, мақсатың үшін 7, орын үшін 4 ұпайға дейін қосамыз. Ұқсас қызығушылық не мақсат үшін ұпайдың 55%-ын береміз. Тек 20 минутың болса немесе онлайн кездесуді қаласаң, офлайн нұсқаларға қосымша ұпайдың төрттен бірі ғана беріледі. Ең жоғары көрсеткіш — 98%. Бұл сан кездесуді таңдауға көмектеседі.')}
+    </details>
+    <div class="cards">${top.map(o=>`
+      <article class="card">
+        <div class="row">${badge(o.interest[0])}<span class="match">${o.matchScore}%</span></div>
+        <h3>${local(o.role)}</h3>
+        <div><strong>${o.name}</strong> · ${local(o.where)}</div>
+        <span class="muted center">${icon(o.online?'online':'pin')}${format(o)}</span>
+        <p>${local(o.task)}</p>
+        <div class="reason"><strong>${tr('Почему тебе подходит','Неге саған сай')}</strong><br>
+          ${tr(o.reason_ru,o.reason_kz)}</div>
+        <button class="primary" data-book="${o.id}">${tr('Записаться','Жазылу')}${icon('next')}</button>
+      </article>`).join('')}</div>
+    <button class="plain" data-go="home">${icon('history')}${tr('Пройти заново','Қайта өту')}</button>
+  </section>`;
+}
+
+// Храним момент времени в миллисекундах. Расписание по Уральску (UTC+5).
+const offset = 5*3600000;
+function upcoming(o) {
+  const now = Date.now(), date = new Date(now+offset);
+  return o.slots.map(([weekday,time])=>{
+    const [h,m] = time.split(':').map(Number);
+    const start = new Date(date);
+    start.setUTCDate(date.getUTCDate()+(weekday-date.getUTCDay()+7)%7);
+    let ms = start.setUTCHours(h,m,0,0)-offset;
+    if (ms<=now) ms+=7*86400000;
+    return ms;
+  }).sort((a,b)=>a-b);
+}
+function stamp(ms,short=false) {
+  const date = new Date(ms+offset);
+  const iso = date.toISOString();
+  const day = tr(['Вс','Пн','Вт','Ср','Чт','Пт','Сб'],['Жс','Дс','Сс','Ср','Бс','Жм','Сб'])[date.getUTCDay()];
+  const label = day+', '+iso.slice(8,10)+'.'+iso.slice(5,7);
+  return short ? label+'<small>'+iso.slice(11,16)+'</small>' : label+'.'+iso.slice(0,4)+' · '+iso.slice(11,16);
+}
+function popup(heading,html) {
+  modal.innerHTML = `<div class="row"><h2 id="modalTitle">${heading}</h2>
+    <button class="plain" data-go="close" aria-label="${tr('Закрыть','Жабу')}">×</button></div>`+html;
+  if (!modal.open) modal.showModal();
+  document.body.classList.add('lock');
+  modal.scrollTop = 0;
+}
+const privacy = () => tr('Без ИИН, паспорта и данных школы','ЖСН, төлқұжат және мектеп деректері қажет емес');
+function book(id) {
+  count('book');
+  current = OPPORTUNITIES.find(o=>o.id===id);
+  slot = 0;
+  popup(tr('Выбери время','Уақытты таңда'),`
+    <p><strong>${title(current)}</strong><br>${format(current)}</p>
+    ${current.ask ? `<div class="ask"><strong>${tr('Что можно спросить','Маманға қоятын сұрақ')}</strong>${local(current.ask)}</div>` : ''}
+    ${isDemo(current) ? `<div class="note">${tr('Демо. Специалист и расписание вымышлены. Введи тестовые данные.',
+      'Демо. Маман мен кесте мысал ретінде берілген. Ойдан шығарылған деректерді енгіз.')}</div>` : ''}
+    <form id="booking" autocomplete="off" novalidate>
+      <div class="label">${tr('Время Уральска','Орал уақыты')} · UTC+5</div>
+      <div class="slots">${upcoming(current).map(ms=>`
+        <button type="button" class="outline" data-slot="${ms}" aria-pressed="false">${stamp(ms,true)}</button>`).join('')}
+      </div>
+      <label>${tr('Имя или ник','Атың немесе лақап атың')}
+        <input id="nickname" placeholder="${tr('Например, Айдана','Мысалы, Айдана')}" maxlength="40" required>
+      </label>
+      <label>${tr('Твой Telegram или WhatsApp','Telegram атың немесе WhatsApp нөмірің')}
+        <input id="contact" placeholder="@username / +7 7XX XXX XX XX" maxlength="40" autocapitalize="none" required>
+      </label>
+      <p class="muted">${privacy()}. ${tr('Имя и контакт не сохраняются в истории.','Атың мен байланыс дерегің тарихта сақталмайды.')}</p>
+      <p class="error" role="alert" id="formError"></p>
+      <button type="submit" class="primary">${tr('Подготовить заявку','Өтінім дайындау')}${icon('next')}</button>
+    </form>`);
+}
+function codeFor(list) {
+  let code;
+  do {
+    const random = new Uint32Array(1);
+    crypto.getRandomValues(random);
+    code = 'UR-'+random[0].toString(36).toUpperCase().padStart(6,'0');
+  } while (list.some(item=>item.code===code));
+  return code;
+}
+function compose(o,code,name,contact) {
+  return [
+    tr('Здравствуйте! Хочу записаться через «Таңдау».','Сәлеметсіз бе! «Таңдау» арқылы кездесуге жазылғым келеді.'),
+    'Код · '+code,
+    title(o)+' · '+local(o.where),
+    format(o)+' · '+stamp(slot)+' (UTC+5)',
+    tr('Имя','Атым')+' · '+name,
+    tr('Контакт','Байланыс')+' · '+contact,
+    tr('Подтвердите, пожалуйста, время встречи.','Кездесу уақытын растай аласыз ба?')
+  ].join('\n');
+}
+function isDemo(o) {
+  return links(o,'').noRecipient;
+}
+function links(o,message) {
+  const text = encodeURIComponent(message);
+  const url = /^https?:$/.test(location.protocol) ? location.origin+location.pathname : "https://t.me/";
+  const wa = String(o.wa || '').replace(/^[+]/,'');
+  const tg = (o.tg || '').replace(/^@/,'');
+  const directWa = /^[1-9]\d{7,14}$/.test(wa);
+  const directTg = /^[a-z][a-z0-9_]{4,31}$/i.test(tg) && !/^demo_/i.test(tg);
+  return {
+    noRecipient: !directWa && !directTg,
+    whatsapp: 'https://wa.me/'+(directWa ? wa : '')+'?text='+text,
+    telegram: 'https://t.me/'+(directTg ? tg+'?text=' : 'share/url?url='+encodeURIComponent(url)+'&text=')+text,
+    demo: [!directWa && 'WhatsApp', !directTg && 'Telegram'].filter(Boolean).join(', ')
+  };
+}
+modal.addEventListener('submit',event=>{
+  event.preventDefault();
+  const name = $('nickname').value.trim(), contact = $('contact').value.trim();
+  const fail = (message,field)=>{
+    $('formError').textContent=message;
+    field.focus();
+  };
+  if (!slot || slot<=Date.now()) return fail(tr('Выбери доступное время.','Бос уақытты таңда.'),modal.querySelector('[data-slot]'));
+  if (!name) return fail(tr('Укажи имя или ник.','Атыңды немесе лақап атыңды жаз.'),$('nickname'));
+  if (!/^@[a-z][a-z0-9_]{4,31}$/i.test(contact) && !/^\+?[1-9]\d{7,14}$/.test(contact.replace(/[\s()-]/g,''))) {
+    return fail(tr('Введи @ник в Telegram или номер с кодом страны.','Telegram-дағы @атыңды немесе ел кодымен нөміріңді жаз.'),$('contact'));
+  }
+  const list = read('history',[]);
+  const code = codeFor(list);
+  const message = compose(current,code,name,contact);
+  const {whatsapp,telegram,demo} = links(current,message);
+  list.unshift({id:current.id,slot,code});
+  save('history',list);
+  count('prepared');
+  popup(tr('Заявка готова','Өтінім дайын'),`
+    <p class="accent">${code}</p>
+    <p>${tr('Отправь сообщение и дождись подтверждения от специалиста.','Хабарламаны жіберіп, маманның растауын күт.')}</p>
+    ${demo ? `<div class="note">${demo} · ${tr('Демо. Контакт специалиста не задан. Получателя выбираешь сам. Для проверки используй свой чат и вымышленные данные.',
+    'Демо. Маманның байланыс дерегі жоқ. Алушыны өзің таңдайсың. Сынап көру үшін өз чатыңды және ойдан шығарылған деректерді қолдан.')}</div>` : ''}
+    <pre id="message">${escapeHTML(message)}</pre>
+    <a class="wa" target="_blank" rel="noopener noreferrer" href="${escapeHTML(whatsapp)}">${tr('Отправить заявку в WhatsApp','Өтінімді WhatsApp арқылы жіберу')}</a>
+    <a class="tg" target="_blank" rel="noopener noreferrer" href="${escapeHTML(telegram)}">${tr('Написать в Telegram','Telegram арқылы жазу')}</a>
+    <button class="plain" data-go="copy">${tr('Скопировать текст','Мәтінді көшіру')}</button>`);
+});
+
+function showHistory() {
+  const list = read('history',[]);
+  popup(historyLabel(),list.length ? `
+    <p class="muted">${tr('Здесь только подготовленные заявки. Время подтверждает специалист в чате.',
+    'Мұнда дайындалған өтінімдер ғана бар. Уақытты маман чатта растайды.')}</p>
+    ${list.map(item=>{
+      const o = OPPORTUNITIES.find(o=>o.id===item.id);
+      return `<div class="entry"><b>${escapeHTML(item.code)}</b> · ${o ? title(o) : 'Таңдау'}
+        <br>${stamp(item.slot)} · ${city()}</div>`;
+    }).join('')}` :
+    `<p>${tr('Пока заявок нет. Пройди подбор и выбери время встречи.','Әзірге өтінім жоқ. Сұрақтарға жауап беріп, кездесу уақытын таңда.')}</p>`);
+}
+function admin() {
+  const s = read('stats',{});
+  const rate = n => s.open ? Math.round(1000*n/s.open)/10 : 0;
+  const rows = [
+    [tr('Открыли страницу','Бетті ашты'), s.open || 0],
+    [tr('Прошли квиз','Сұрақтарға жауап берді'), s.quiz || 0],
+    [tr('Нажали «Записаться»','«Жазылу» түймесін басты'), s.book || 0]
+  ];
+  popup(statsLabel(),`
+    <div class="note">${tr('Конверсия в нажатие','Жазылу түймесін басу үлесі')} <strong>${rate(s.book||0)}%</strong></div>
+    ${rows.map(([label,n])=>`<p class="row">${label}<b>${n}</b></p>
+      <div class="bar"><div style="width:${rate(n)}%"></div></div>`).join('')}
+    <p class="row">${tr('Подготовили заявку','Өтінім дайындады')}<b>${s.prepared||0}</b></p>
+    <p class="muted">${tr('Только этот браузер. Каждая загрузка — один визит. Шаги учитываются один раз за визит. Конверсия — доля визитов с нажатием «Записаться». Отправку не отслеживаем.',
+    'Деректер тек осы браузерден жиналады. Бетті әр ашқан сайын бір кіру тіркеледі. Әр қадам бір рет саналады. Конверсия — «Жазылу» түймесі басылған кірулердің үлесі. Хабарламаның жіберілуін бақыламаймыз.')}</p>`);
+}
+function choose(button) {
+  for (const b of button.parentElement.children) b.setAttribute('aria-pressed',b===button);
+}
+async function copyMessage(button) {
+  const box = $('message');
+  try {
+    await navigator.clipboard.writeText(box.textContent);
+    button.textContent = tr('Скопировано','Көшірілді');
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(box);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    button.textContent = tr('Текст выделен. Скопируй его вручную.','Мәтін белгіленді. Қолмен көшіріп ал.');
+  }
+}
+document.addEventListener('click',event=>{
+  const b = event.target.closest('button');
+  if (!b) return;
+  const {go,value,book:id,slot:time} = b.dataset;
+  if (value) {
+    answers[step] = value;
+    choose(b);
+    $('error').textContent='';
+  } else if (id) book(id);
+  else if (time) {
+    slot=Number(time);
+    choose(b);
+    $('formError').textContent='';
+  } else if (go==='next') {
+    if (!answers[step]) {
+      $('error').textContent=tr('Выбери один вариант.','Бір нұсқаны таңда.');
+      main.querySelector('.choice').focus();
+      return;
+    }
+    step++;
+    count('step'+step);
+    if (step===4) count('quiz');
+    render(true);
+  } else if (go==='back') {
+    step--;
+    render(true);
+  } else if (go==='home') {
+    answers=[];
+    step=0;
+    render(true);
+  } else if (go==='kz' || go==='ru') {
+    kz=go==='kz';
+    save('kz',kz);
+    render();
+  } else if (go==='history') showHistory();
+  else if (go==='copy') copyMessage(b);
+  else if (go==='close') modal.close();
+  else if (go==='admin') location.hash='admin';
+});
+modal.addEventListener('close',()=>{
+  document.body.classList.remove('lock');
+  modal.innerHTML='';
+  if (location.hash==='#admin') history.replaceState(null,'',location.href.split('#')[0]);
+  count('open');
+});
+window.addEventListener('storage',event=>{
+  if (event.key===prefix+'stats' && location.hash==='#admin') admin();
+});
+window.addEventListener('hashchange',()=>{
+  if (location.hash==='#admin') admin();
+  else if (modal.open) modal.close();
+});
+if (location.hash!=='#admin') count('open');
+render();
+if (location.hash==='#admin') admin();
+</script>
+</body>
+</html>
